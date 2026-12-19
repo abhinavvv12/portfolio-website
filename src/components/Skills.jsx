@@ -1,99 +1,35 @@
+const categories = [
+  { title: "Languages", depth: "Used across academic work and application development.", skills: ["JavaScript", "Python", "Java", "C", "SQL"] },
+  { title: "Frontend", depth: "Building responsive interfaces and reusable components.", skills: ["React", "HTML", "CSS", "Tailwind CSS"] },
+  { title: "Backend & APIs", depth: "Building REST APIs, authentication, and application workflows.", skills: ["Node.js", "Express.js", "JWT", "Socket.IO"] },
+  { title: "Databases & Services", depth: "Working with relational and document databases and media/payment services.", skills: ["MongoDB", "MongoDB Atlas", "MySQL", "Cloudinary", "Stripe", "Razorpay"] },
+  { title: "Testing & Tools", depth: "Version control, API testing, and automated test suites.", skills: ["Git", "GitHub", "Postman", "Jest", "Vitest", "VS Code"] },
+  { title: "Core CS", depth: "Foundational concepts for problem solving and software engineering.", skills: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
+  { title: "Deployment", depth: "Deploying frontend applications and backend services.", skills: ["Vercel", "Render"] },
+];
+
 function Skills() {
-
-  const categories = [
-    {
-      title: "Languages",
-      skills: ["Java", "Python", "C", "JavaScript", "SQL"]
-    },
-
-    {
-      title: "Frontend",
-      skills: ["HTML", "CSS", "Tailwind", "React"]
-    },
-
-    {
-      title: "Databases",
-      skills: ["MySQL", "MongoDB"]
-    },
-
-    {
-      title: "Tools",
-      skills: ["Git", "GitHub", "Postman", "VS Code"]
-    },
-
-    {
-      title: "Core CS",
-      skills: ["DSA", "DBMS", "OS", "CN", "OOP"]
-    }
-  ];
-
   return (
-    <section
-      id="skills"
-      className="max-w-7xl mx-auto px-6 py-24"
-    >
-
-      <h2 className="text-5xl font-bold mb-16 text-white">
-        Skills
-      </h2>
-
-      <div className="grid md:grid-cols-2 gap-8">
-
+    <section id="skills" className="max-w-6xl mx-auto px-6 py-24 scroll-mt-24">
+      <p className="text-sm uppercase tracking-[0.3em] text-cyan-400 mb-3">What I work with</p>
+      <div className="grid md:grid-cols-2 gap-5">
         {categories.map((category) => (
-
-          <div
-            key={category.title}
-            className="
-            bg-[#0a0a0a]
-            border
-            border-zinc-700
-            rounded-2xl
-            p-8
-            transition-all
-            duration-300
-            hover:-translate-y-2
-            hover:border-cyan-400
-            hover:shadow-[0_0_25px_rgba(34,211,238,0.15)]
-            "
-          >
-
-            <h3 className="text-2xl font-semibold mb-6">
-              {category.title}
-            </h3>
-
-            <div className="flex flex-wrap gap-3">
-
-              {category.skills.map((skill) => (
-
-                <span
-                  key={skill}
-                  className="
-                    px-4
-                    py-2
-                    rounded-full
-                    bg-black
-                    border
-                    border-zinc-700
-                    transition-all
-                    duration-300
-                    hover:border-cyan-400
-                    hover:text-cyan-400
-                    hover:scale-105
-                    "
-                >
-                  {skill}
-                </span>
-
-              ))}
-
+          <article key={category.title} className="rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60">
+            <h3 className="text-xl font-semibold text-white mb-2">{category.title}</h3>
+            <p className="text-sm text-zinc-500 mb-5">{category.depth}</p>
+            <div className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => <span key={skill} className="px-3 py-2 rounded-lg bg-black border border-zinc-800 text-sm text-zinc-300 hover:border-cyan-400/60 hover:text-cyan-200 transition">{skill}</span>)}
             </div>
-
-          </div>
-
+          </article>
         ))}
-
       </div>
-
+      <div className="mt-8 rounded-2xl border border-dashed border-zinc-700 p-6">
+        <h3 className="text-white font-semibold mb-3">Currently learning</h3>
+        <div className="flex flex-wrap gap-2">
+          {["TypeScript", "Docker", "AWS", "PyTorch"].map((skill) => <span key={skill} className="rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-sm text-cyan-200">{skill}</span>)}
+        </div>
+        <p className="text-xs text-zinc-600 mt-3">Keep this list accurate as your learning priorities change.</p>
+      </div>
     </section>
   );
 }
