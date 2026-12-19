@@ -1,7 +1,7 @@
 function Achievements() {
   const achievements = [
     { value: "400+", label: "DSA problems solved", note: "LeetCode and GeeksforGeeks" },
-    { value: "40+", label: "GitHub repositories", note: "Update this figure when your profile changes" },
+    { value: "40+", label: "GitHub repositories", note: "public repositories on GitHub" },
     { value: "5+", label: "Full-stack projects", note: "Including deployed applications" },
     { value: "8.5", label: "CGPA", note: "B.Tech · CSE (AI & ML)" },
   ];
