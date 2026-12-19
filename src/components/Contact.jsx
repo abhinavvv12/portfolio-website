@@ -1,5 +1,5 @@
 const LINKEDIN_URL = "https://www.linkedin.com/in/YOUR-LINKEDIN-SLUG/";
-const RESUME_URL = "/resume(2).pdf"; // Put your PDF in public/ with this exact filename.
+const RESUME_URL = `${import.meta.env.BASE_URL}resume.pdf`;
 
 function Contact() {
   return (
